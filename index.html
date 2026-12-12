@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zyrus Store | Digital Services &amp; Linode SG IP V2Ray</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#f6f8fa',
+                            900: '#ffffff',
+                            950: '#f6f8fa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom GitHub-Inspired Light Theme (Crisp White, Slate Gray & GitHub Green) */
+        body {
+            background-color: #ffffff;
+            color: #1f2328;
+            background-image: 
+                linear-gradient(to right, rgba(208, 215, 222, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(208, 215, 222, 0.25) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #d0d7de;
+            box-shadow: 0 1px 3px rgba(31, 35, 40, 0.04);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: #1f883d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(31, 35, 40, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #d0d7de;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f6f8fa;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d0d7de;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c959f;
+        }
+
+        /* Pulse animation for server status */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+        .status-pulse::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #1f883d;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#1f883d]/15 selection:text-[#1f883d]">
+
+    <!-- ===================================================================== -->
+    <!-- NAVIGATION BAR -->
+    <!-- ===================================================================== -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 group text-left">
+                    <div class="w-9 h-9 rounded-xl bg-[#1f2328] flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-bolt text-white text-base"></i>
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-[#1f2328]">
+                        Zyrus <span class="text-[#1f883d]">Store</span>
+                    </span>
+                </button>
+
+                <!-- Desktop Navigation Links (Home & V2Ray Sub-Page) -->
+                <div class="flex items-center space-x-2 sm:space-x-6 text-sm font-medium">
+                    <button onclick="navigateTo('home')" id="nav-btn-home" class="nav-link px-3 py-1.5 rounded-lg text-[#1f883d] bg-[#1f883d]/10 font-semibold transition-colors">
+                        Home
+                    </button>
+                    <button onclick="navigateTo('v2ray')" id="nav-btn-v2ray" class="nav-link px-3 py-1.5 rounded-lg text-[#1f2328] hover:text-[#1f883d] transition-colors flex items-center gap-1.5">
+                        <span>V2Ray</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase rounded bg-[#1f883d]/10 text-[#1f883d] border border-[#1f883d]/20">SG IP</span>
+                    </button>
+                    <button onclick="navigateTo('v2ray', 'setup-guide')" class="hidden md:inline-block text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        Setup Guide
+                    </button>
+                    <button onclick="navigateTo('v2ray', 'reviews')" class="hidden md:inline-block text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        Reviews
+                    </button>
+                    <button onclick="navigateTo('v2ray', 'faq')" class="hidden md:inline-block text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        FAQ
+                    </button>
+                </div>
+
+                <!-- Right Actions: Direct WhatsApp Support & Quick Order -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://wa.me/94703553460?text=Hello%20Zyrus%20Store!%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-[#f6f8fa] hover:bg-[#eaeef2] text-[#1f2328] border border-[#d0d7de] transition-colors flex items-center gap-2 text-xs font-semibold">
+                        <i class="fa-brands fa-whatsapp text-base text-[#1f883d]"></i>
+                        <span class="hidden sm:inline">WhatsApp Us</span>
+                    </a>
+                    <button onclick="navigateTo('v2ray', 'packages')" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#1f2328] hover:bg-[#32383f] text-white text-sm font-semibold shadow-sm transition-all">
+                        V2Ray Plans
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- HOME PAGE VIEW -->
+    <!-- ===================================================================== -->
+    <main id="page-home" class="pt-28 pb-20 lg:pt-36 lg:pb-28 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Home Hero Banner -->
+            <div class="text-center max-w-4xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#f6f8fa] border border-[#d0d7de] text-[#1f2328] text-xs sm:text-sm font-medium mb-6 shadow-xs">
+                    <span class="relative flex h-2.5 w-2.5 status-pulse">
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1f883d]"></span>
+                    </span>
+                    <span>Welcome to Zyrus Store &bull; Instant Sri Lankan Digital Services</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1f2328] leading-[1.15] mb-6">
+                    Welcome to <span class="text-[#1f2328]">Zyrus Store</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-[#59636e] max-w-2xl mx-auto mb-10 leading-relaxed">
+                    Your trusted Sri Lankan store for ultra-fast Linode Singapore V2Ray configurations, secure tunneling, and 24/7 WhatsApp customer support.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="navigateTo('v2ray')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#1f883d] hover:bg-[#1a7f37] text-white font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Explore V2Ray Packages</span>
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                    <a href="https://wa.me/94703553460?text=Hello%20Zyrus%20Store!%20I%20need%20help%20choosing%20a%20package." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#f6f8fa] hover:bg-[#eaeef2] text-[#1f2328] font-semibold text-base border border-[#d0d7de] transition-all flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-[#1f883d] text-lg"></i>
+                        <span>Contact Support</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- GitHub-style Multi-color Accent Divider -->
+            <div class="max-w-5xl mx-auto mb-12 h-1 w-full rounded-full overflow-hidden flex">
+                <div class="w-1/5 bg-[#0969da]"></div>
+                <div class="w-1/5 bg-[#1f883d]"></div>
+                <div class="w-1/5 bg-[#8250df]"></div>
+                <div class="w-1/5 bg-[#bf3989]"></div>
+                <div class="w-1/5 bg-[#1f2328]"></div>
+            </div>
+
+            <!-- Featured Services Grid (Sub-Page Entry Cards) -->
+            <div class="max-w-5xl mx-auto">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#1f2328]">Our Services</h2>
+                    <span class="text-xs text-[#59636e]">Select a category to view plans</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Main V2Ray Sub-Page Card -->
+                    <div onclick="navigateTo('v2ray')" class="glass-card rounded-2xl p-6 sm:p-8 cursor-pointer border border-[#d0d7de] hover:border-[#1f883d] group relative overflow-hidden">
+                        <div class="flex items-start justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-[#1f883d] flex items-center justify-center text-white text-xl shadow-xs">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#dafbe1] text-[#1a7f37] border border-[#1f883d]/20">
+                                Active &bull; Linode SG IP
+                            </span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#1f2328] mb-2 group-hover:text-[#1f883d] transition-colors">
+                            V2Ray Configurations
+                        </h3>
+                        <p class="text-sm text-[#59636e] leading-relaxed mb-6">
+                            High-speed Linode (Akamai Cloud) Singapore IP V2Ray configs starting from <strong class="text-[#1f2328]">LKR 200/-</strong>. Works with Dialog, Mobitel, Hutch, Airtel &amp; SLT Fibre via <strong class="text-[#1f2328]">NetMod</strong> &amp; <strong class="text-[#1f2328]">PXN Tunnel</strong>.
+                        </p>
+                        <div class="flex items-center justify-between pt-4 border-t border-[#d0d7de]">
+                            <span class="text-xs font-mono text-[#0969da] font-semibold">100GB &bull; 200GB &bull; Unlimited</span>
+                            <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[#1f883d] group-hover:translate-x-1 transition-transform">
+                                <span>Open V2Ray Page</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Why Choose Zyrus Store Card -->
+                    <div class="glass-card rounded-2xl p-6 sm:p-8 border border-[#d0d7de] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-[#ddf4ff] text-[#0969da] border border-[#0969da]/20 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-rocket"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#f6f8fa] text-[#59636e] border border-[#d0d7de]">
+                                    24/7 Service
+                                </span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-[#1f2328] mb-2">
+                                Fast &amp; Reliable Delivery
+                            </h3>
+                            <p class="text-sm text-[#59636e] leading-relaxed mb-6">
+                                Place your order in seconds and receive your private V2Ray configuration directly on WhatsApp after payment verification.
+                            </p>
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-[#1f2328] pt-4 border-t border-[#d0d7de]">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#1f883d]"></i>
+                                <span>99.9% Uptime Linode Akamai Cloud Servers</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-[#1f883d]"></i>
+                                <span>All Sri Lankan Bank Transfers &amp; eZ Cash / FriMi</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- V2RAY SUB-PAGE VIEW (HIDDEN BY DEFAULT UNTIL SELECTED) -->
+    <!-- ===================================================================== -->
+    <div id="page-v2ray" class="hidden">
+
+    <!-- ===================================================================== -->
+    <!-- V2RAY HERO SECTION -->
+    <!-- ===================================================================== -->
+    <section class="relative pt-28 pb-16 lg:pt-32 lg:pb-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            
+            <!-- Breadcrumb Back to Home -->
+            <div class="mb-6">
+                <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f6f8fa] hover:bg-[#eaeef2] border border-[#d0d7de] text-xs font-medium text-[#59636e] hover:text-[#1f2328] transition-colors">
+                    <i class="fa-solid fa-arrow-left text-[#1f883d]"></i>
+                    <span>Zyrus Store Home</span>
+                    <span class="text-[#8c959f]">/</span>
+                    <span class="text-[#1f883d] font-semibold">V2Ray</span>
+                </button>
+            </div>
+
+            <!-- Live Server Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#dafbe1] border border-[#1f883d]/25 text-[#1a7f37] text-xs sm:text-sm font-medium mb-8">
+                <span class="relative flex h-2.5 w-2.5 status-pulse">
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#1f883d]"></span>
+                </span>
+                <span>Linode (Akamai Cloud) &bull; Singapore SG IP Online (99.9% Uptime)</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#1f2328] max-w-4xl mx-auto leading-[1.15] mb-6">
+                <span class="text-[#1f883d]">Zyrus Store</span> &mdash; Linode SG IP <span class="text-[#1f2328]">V2Ray Configs</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-base sm:text-lg text-[#59636e] max-w-2xl mx-auto mb-10 leading-relaxed">
+                Powered by Linode (Akamai Cloud) Singapore infrastructure. Enjoy High Speed, Secure Connection, Singapore IP, and Stable Performance across Dialog, Mobitel, Hutch, Airtel &amp; SLT Fibre.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#packages" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#1f883d] hover:bg-[#1a7f37] text-white font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2">
+                    <span>Explore Packages</span>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+                <a href="#setup-guide" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#f6f8fa] hover:bg-[#eaeef2] text-[#1f2328] font-semibold text-base border border-[#d0d7de] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open text-[#0969da]"></i>
+                    <span>How to Connect</span>
+                </a>
+            </div>
+
+            <!-- Quick Trust Metrics -->
+            <div id="features" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-16 pt-10 border-t border-[#d0d7de]">
+                <div class="p-3 flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-xl bg-[#ddf4ff] text-[#0969da] flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-bolt text-lg"></i>
+                    </div>
+                    <div class="text-lg sm:text-xl font-bold text-[#1f2328]">High Speed</div>
+                    <div class="text-xs text-[#59636e] mt-0.5">Linode 10Gbps Network</div>
+                </div>
+                <div class="p-3 flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-xl bg-[#dafbe1] text-[#1f883d] flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div class="text-lg sm:text-xl font-bold text-[#1f883d]">Secure Connection</div>
+                    <div class="text-xs text-[#59636e] mt-0.5">VLESS Reality / TLS</div>
+                </div>
+                <div class="p-3 flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-xl bg-[#fbefff] text-[#8250df] flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-globe text-lg"></i>
+                    </div>
+                    <div class="text-lg sm:text-xl font-bold text-[#1f2328]">Singapore IP</div>
+                    <div class="text-xs text-[#59636e] mt-0.5">Low Ping &amp; SG Streaming</div>
+                </div>
+                <div class="p-3 flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-xl bg-[#ffeff7] text-[#bf3989] flex items-center justify-center mb-2">
+                        <i class="fa-solid fa-rocket text-lg"></i>
+                    </div>
+                    <div class="text-lg sm:text-xl font-bold text-[#1f2328]">Stable Performance</div>
+                    <div class="text-xs text-[#59636e] mt-0.5">Akamai Cloud SLA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- V2RAY PACKAGES & ISP FILTER SECTION -->
+    <!-- ===================================================================== -->
+    <section id="packages" class="py-16 sm:py-24 relative border-t border-[#d0d7de] bg-[#f6f8fa]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="px-3.5 py-1 rounded-full bg-[#dafbe1] border border-[#1f883d]/25 text-xs font-semibold text-[#1a7f37]">
+                    Linode Akamai Cloud &bull; Singapore
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#1f2328] mt-3 mb-4">Choose Your V2Ray Package</h2>
+                <p class="text-[#59636e] text-sm sm:text-base">
+                    Select your Sri Lankan ISP below to optimize your order, then click <strong class="text-[#1f883d]">"Get Your V2Ray Now"</strong> to order via WhatsApp.
+                </p>
+            </div>
+
+            <!-- ISP Filter Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                <button data-isp="ALL" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1f2328] text-white shadow-xs transition-all">
+                    All Networks
+                </button>
+                <button data-isp="Dialog" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all">
+                    Dialog
+                </button>
+                <button data-isp="Mobitel" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all">
+                    Mobitel
+                </button>
+                <button data-isp="Hutch" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all">
+                    Hutch
+                </button>
+                <button data-isp="Airtel" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all">
+                    Airtel
+                </button>
+                <button data-isp="SLT Fibre" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all">
+                    SLT Fibre
+                </button>
+            </div>
+
+            <!-- Packages Grid (Populated via JS) -->
+            <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                <!-- Package cards injected dynamically by renderPackages() -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SETUP GUIDE SECTION (NETMOD & PXN TUNNEL) -->
+    <!-- ===================================================================== -->
+    <section id="setup-guide" class="py-16 sm:py-24 bg-white border-y border-[#d0d7de]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#1f2328] mb-4">Quick Setup Guide</h2>
+                <p class="text-[#59636e] text-sm sm:text-base">
+                    Follow these simple steps to import your Zyrus Store V2Ray link and connect in seconds.
+                </p>
+            </div>
+
+            <!-- Platform Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button id="tab-android" onclick="switchGuideTab('android')" class="guide-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-[#1f883d] text-white border border-[#1f883d] transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-android"></i>
+                    <span>Android (NetMod)</span>
+                </button>
+                <button id="tab-pc" onclick="switchGuideTab('pc')" class="guide-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-[#f6f8fa] text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-windows"></i>
+                    <span>Windows PC (NetMod)</span>
+                </button>
+                <button id="tab-ios" onclick="switchGuideTab('ios')" class="guide-tab px-5 py-2.5 rounded-xl text-sm font-bold bg-[#f6f8fa] text-[#1f2328] border border-[#d0d7de] hover:bg-[#eaeef2] transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-apple"></i>
+                    <span>iOS / iPhone (PXN Tunnel)</span>
+                </button>
+            </div>
+
+            <!-- Android Panel -->
+            <div id="panel-android" class="guide-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">1</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Install NetMod</h3>
+                    <p class="text-sm text-[#59636e]">Download and install the <strong class="text-[#1f2328]">NetMod</strong> app from the Google Play Store on your Android device.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">2</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Copy &amp; Import Config</h3>
+                    <p class="text-sm text-[#59636e]">Copy the V2Ray config link we send you on WhatsApp. Open <strong class="text-[#1f2328]">NetMod</strong>, tap <strong class="text-[#1f883d]">+</strong>, and select <strong class="text-[#1f2328]">Import from Clipboard</strong>.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#ddf4ff] text-[#0969da] font-bold flex items-center justify-center mb-4">3</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Tap Start &amp; Browse</h3>
+                    <p class="text-sm text-[#59636e]">Ensure your ISP base data pack is active, select the imported Singapore server, and tap <strong class="text-[#1f883d]">Start</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Windows PC Panel -->
+            <div id="panel-pc" class="guide-panel hidden grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">1</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Download NetMod PC</h3>
+                    <p class="text-sm text-[#59636e]">Download and install <strong class="text-[#1f2328]">NetMod</strong> for Windows PC and launch the application.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">2</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Paste V2Ray Link</h3>
+                    <p class="text-sm text-[#59636e]">Copy your Zyrus Store config link, open <strong class="text-[#1f2328]">NetMod</strong> on PC, and import the profile from your clipboard.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#ddf4ff] text-[#0969da] font-bold flex items-center justify-center mb-4">3</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Enable System Proxy</h3>
+                    <p class="text-sm text-[#59636e]">Enable System Proxy / TUN mode inside <strong class="text-[#1f2328]">NetMod</strong> and click <strong class="text-[#1f883d]">Connect</strong>.</p>
+                </div>
+            </div>
+
+            <!-- iOS Panel -->
+            <div id="panel-ios" class="guide-panel hidden grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">1</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Install PXN Tunnel</h3>
+                    <p class="text-sm text-[#59636e]">Open the Apple App Store on your iPhone or iPad and install <strong class="text-[#1f2328]">PXN Tunnel</strong>.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#dafbe1] text-[#1f883d] font-bold flex items-center justify-center mb-4">2</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Import Config Link</h3>
+                    <p class="text-sm text-[#59636e]">Copy the V2Ray link sent via WhatsApp, open <strong class="text-[#1f2328]">PXN Tunnel</strong>, and import from clipboard.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-9 h-9 rounded-lg bg-[#ddf4ff] text-[#0969da] font-bold flex items-center justify-center mb-4">3</div>
+                    <h3 class="font-bold text-[#1f2328] mb-2">Allow VPN &amp; Connect</h3>
+                    <p class="text-sm text-[#59636e]">Tap <strong class="text-[#1f883d]">Connect</strong>, allow iOS VPN configuration permissions when prompted, and enjoy high speeds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <!-- ===================================================================== -->
+    <section id="reviews" class="py-16 sm:py-24 relative bg-[#f6f8fa]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#dafbe1] border border-[#1f883d]/25 text-xs font-semibold text-[#1a7f37] mb-3">
+                    <i class="fa-solid fa-star"></i>
+                    <span>4.9/5 Average Rating &bull; Verified Sri Lankan Users</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#1f2328] mb-4">Customer Reviews</h2>
+                <p class="text-[#59636e] text-sm sm:text-base">
+                    See what our customers say about Zyrus Store Linode SG IP V2Ray speeds, or share your own experience below!
+                </p>
+            </div>
+
+            <!-- Reviews Display Grid -->
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Reviews injected dynamically via JS -->
+            </div>
+
+            <!-- Write a Review Form -->
+            <div class="max-w-2xl mx-auto glass-card rounded-2xl p-6 sm:p-8 border border-[#d0d7de]">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-xl bg-[#dafbe1] text-[#1f883d] flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-[#1f2328]">Add Your Review</h3>
+                        <p class="text-xs text-[#59636e]">Share your feedback on our V2Ray speed &amp; service</p>
+                    </div>
+                </div>
+
+                <form id="review-form" onsubmit="submitCustomerReview(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="rev-name" class="block text-xs font-medium text-[#1f2328] mb-1.5">Your Name <span class="text-[#1f883d]">*</span></label>
+                            <input type="text" id="rev-name" required placeholder="e.g., Kavindu Perera" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-sm text-[#1f2328] placeholder-[#8c959f] focus:outline-none focus:border-[#0969da] focus:bg-white transition-colors">
+                        </div>
+                        <div>
+                            <label for="rev-isp" class="block text-xs font-medium text-[#1f2328] mb-1.5">ISP &amp; Package Used <span class="text-[#1f883d]">*</span></label>
+                            <select id="rev-isp" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-sm text-[#1f2328] focus:outline-none focus:border-[#0969da] focus:bg-white transition-colors">
+                                <option value="Dialog • 200GB">Dialog &bull; 200GB</option>
+                                <option value="Dialog • Unlimited">Dialog &bull; Unlimited</option>
+                                <option value="Mobitel • 100GB">Mobitel &bull; 100GB</option>
+                                <option value="Mobitel • 200GB">Mobitel &bull; 200GB</option>
+                                <option value="Hutch • 200GB">Hutch &bull; 200GB</option>
+                                <option value="Airtel • 100GB">Airtel &bull; 100GB</option>
+                                <option value="SLT Fibre • Unlimited">SLT Fibre &bull; Unlimited</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Star Rating Selector -->
+                    <div>
+                        <label class="block text-xs font-medium text-[#1f2328] mb-1.5">Rating <span class="text-[#1f883d]">*</span></label>
+                        <div class="flex items-center gap-2" id="star-selector">
+                            <button type="button" onclick="setReviewRating(1)" data-star="1" class="star-btn text-xl text-[#1f883d] hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewRating(2)" data-star="2" class="star-btn text-xl text-[#1f883d] hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewRating(3)" data-star="3" class="star-btn text-xl text-[#1f883d] hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewRating(4)" data-star="4" class="star-btn text-xl text-[#1f883d] hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                            <button type="button" onclick="setReviewRating(5)" data-star="5" class="star-btn text-xl text-[#1f883d] hover:scale-110 transition-transform"><i class="fa-solid fa-star"></i></button>
+                            <span id="rating-label" class="text-xs text-[#59636e] ml-2">(5 / 5 Stars)</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="rev-comment" class="block text-xs font-medium text-[#1f2328] mb-1.5">Your Review <span class="text-[#1f883d]">*</span></label>
+                        <textarea id="rev-comment" rows="3" required placeholder="Write about connection speed, ping, NetMod / PXN Tunnel stability..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-sm text-[#1f2328] placeholder-[#8c959f] focus:outline-none focus:border-[#0969da] focus:bg-white transition-colors"></textarea>
+                    </div>
+
+                    <div id="review-feedback-msg" class="hidden px-4 py-2.5 rounded-xl bg-[#dafbe1] border border-[#1f883d]/30 text-[#1a7f37] text-xs font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Thank you! Your review has been added to Zyrus Store.</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-[#1f883d] hover:bg-[#1a7f37] text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Post Customer Review</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FAQ ACCORDION SECTION -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-24 border-t border-[#d0d7de]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl sm:text-4xl font-bold text-[#1f2328] mb-4">Frequently Asked Questions</h2>
+                <p class="text-[#59636e] text-sm sm:text-base">Everything you need to know about our V2Ray services and payments.</p>
+            </div>
+
+            <div class="space-y-4" id="faq-container">
+                <!-- FAQ Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        <span>Which apps are supported for Zyrus Store V2Ray configs?</span>
+                        <i class="fa-solid fa-chevron-down text-[#59636e] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#59636e] leading-relaxed border-t border-[#d0d7de] pt-3">
+                        For <strong class="text-[#1f2328]">Android</strong> and <strong class="text-[#1f2328]">Windows PC</strong>, we recommend using <strong class="text-[#1f883d]">NetMod</strong>. For <strong class="text-[#1f2328]">iOS (iPhone / iPad)</strong>, please use <strong class="text-[#1f883d]">PXN Tunnel</strong> from the App Store.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fa-solid fa-chevron-down text-[#59636e] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#59636e] leading-relaxed border-t border-[#d0d7de] pt-3">
+                        We accept all major Sri Lankan Bank Transfers (Commercial Bank, Sampath, BOC, HNB, Peoples Bank), <strong class="text-[#1f2328]">FriMi, Genie, eZ Cash, and mCash</strong>. Once you click "Get Your V2Ray Now", we will share the account details and send your config within 5 minutes of receiving the payment receipt.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        <span>How many devices can I connect with one config?</span>
+                        <i class="fa-solid fa-chevron-down text-[#59636e] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#59636e] leading-relaxed border-t border-[#d0d7de] pt-3">
+                        Standard personal packages allow up to <strong class="text-[#1f2328]">2 simultaneous devices</strong> (e.g., your mobile phone and laptop) under a single IP/household. Sharing your private link publicly or across multiple users simultaneously will trigger an automatic IP ban to protect server speeds for everyone.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-[#1f2328] hover:text-[#1f883d] transition-colors">
+                        <span>Do I need an active base data package on my SIM?</span>
+                        <i class="fa-solid fa-chevron-down text-[#59636e] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer hidden px-6 pb-5 text-sm text-[#59636e] leading-relaxed border-t border-[#d0d7de] pt-3">
+                        Yes! Tunneling configurations work by routing your internet traffic through an active social media, Zoom/Teams, YouTube, or gaming add-on package provided by your ISP (Dialog, Mobitel, Hutch, Airtel, or SLT). Make sure your base package is active before connecting.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </div>
+    <!-- END OF V2RAY SUB-PAGE VIEW -->
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER -->
+    <!-- ===================================================================== -->
+    <footer class="border-t border-[#d0d7de] py-10 bg-[#f6f8fa]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bolt text-[#1f2328]"></i>
+                <span class="font-bold text-[#1f2328]">Zyrus Store</span>
+                <span class="text-[#59636e] text-sm">&copy; 2026 All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-[#59636e]">
+                <button onclick="navigateTo('home')" class="hover:text-[#1f883d] transition-colors">Home</button>
+                <button onclick="navigateTo('v2ray')" class="hover:text-[#1f883d] transition-colors">V2Ray</button>
+                <button onclick="navigateTo('v2ray', 'setup-guide')" class="hover:text-[#1f883d] transition-colors">Setup Guide</button>
+                <button onclick="navigateTo('v2ray', 'reviews')" class="hover:text-[#1f883d] transition-colors">Reviews</button>
+                <a href="https://wa.me/94703553460" target="_blank" rel="noopener noreferrer" class="hover:text-[#1f883d] transition-colors flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-[#1f883d]"></i>
+                    <span>Order Support</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- WHATSAPP ORDER CONFIRMATION MODAL -->
+    <!-- ===================================================================== -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#1f2328]/50 backdrop-blur-xs">
+        <div class="glass-card bg-white border border-[#d0d7de] rounded-2xl max-w-md w-full p-6 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Close Button -->
+            <button onclick="closeOrderModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#f6f8fa] hover:bg-[#eaeef2] text-[#59636e] hover:text-[#1f2328] border border-[#d0d7de] flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-[#dafbe1] text-[#1f883d] flex items-center justify-center text-xl">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-[#1f2328]">Order from Zyrus Store</h3>
+                    <p class="text-xs text-[#59636e]">Instant delivery via WhatsApp (+94 70 355 3460)</p>
+                </div>
+            </div>
+
+            <!-- Selected Package Summary -->
+            <div class="bg-[#f6f8fa] rounded-xl p-4 border border-[#d0d7de] mb-4 space-y-2">
+                <div class="flex justify-between text-xs">
+                    <span class="text-[#59636e]">Order ID:</span>
+                    <span id="modal-order-id" class="font-mono text-[#0969da] font-semibold">#ZYR-8492</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-[#59636e]">Package:</span>
+                    <span id="modal-pkg-name" class="font-semibold text-[#1f2328]">Linode SG IP V2Ray - 200GB</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                    <span class="text-[#59636e]">Server:</span>
+                    <span class="font-medium text-[#1f2328]">Linode (Akamai Cloud) SG</span>
+                </div>
+                <div class="flex justify-between text-sm pt-2 border-t border-[#d0d7de]">
+                    <span class="text-[#59636e]">Total Amount:</span>
+                    <span id="modal-pkg-price" class="font-bold text-[#1f883d] text-base">LKR 300/-</span>
+                </div>
+            </div>
+
+            <!-- Select Customer ISP Inside Modal -->
+            <div class="mb-4">
+                <label for="modal-isp-select" class="block text-xs font-medium text-[#1f2328] mb-1.5">Select Your ISP / Network <span class="text-[#1f883d]">*</span></label>
+                <select id="modal-isp-select" onchange="updateMessagePreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-sm text-[#1f2328] focus:outline-none focus:border-[#0969da] focus:bg-white transition-colors">
+                    <option value="Dialog">Dialog (Zoom / Work &amp; Learn / Social)</option>
+                    <option value="Mobitel">Mobitel (YouTube / Social / Zoom)</option>
+                    <option value="Hutch">Hutch (Gaming / Ultimate Cliq)</option>
+                    <option value="Airtel">Airtel (Freedom / Social Pack)</option>
+                    <option value="SLT Fibre">SLT Fibre (Meet / Netflix / Messenger)</option>
+                </select>
+            </div>
+
+            <!-- Optional Customer Note -->
+            <div class="mb-4">
+                <label for="customer-name" class="block text-xs font-medium text-[#1f2328] mb-1.5">Your Name / App (Optional)</label>
+                <input type="text" id="customer-name" oninput="updateMessagePreview()" placeholder="e.g., Kasun - NetMod / PXN Tunnel" class="w-full px-3.5 py-2.5 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-sm text-[#1f2328] placeholder-[#8c959f] focus:outline-none focus:border-[#0969da] focus:bg-white transition-colors">
+            </div>
+
+            <!-- Live WhatsApp Message Preview -->
+            <div class="mb-6">
+                <label class="block text-xs font-medium text-[#59636e] mb-1.5">WhatsApp Message Preview:</label>
+                <pre id="whatsapp-preview" class="p-3 rounded-xl bg-[#f6f8fa] border border-[#d0d7de] text-xs text-[#1f2328] font-mono whitespace-pre-wrap leading-relaxed"></pre>
+            </div>
+
+            <!-- Send Button -->
+            <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 rounded-xl bg-[#1f883d] hover:bg-[#1a7f37] text-white font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Send Order on WhatsApp</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC & DATA -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 1. STORE CONFIGURATION (ZYRUS V2RAY WHATSAPP NUMBER & PACKAGES)
+        // =========================================================================
+        const WHATSAPP_NUMBER = "94703553460";
+
+        const PACKAGES_DATA = [
+            {
+                id: "linode-100gb",
+                quotaTitle: "100GB",
+                name: "Linode SG IP V2Ray - 100GB",
+                price: "LKR 200/-",
+                period: "/ 30 Days",
+                headerGradient: "from-[#0969da] to-[#218bff]",
+                accentBorder: "border-[#d0d7de]",
+                badgeColor: "bg-[#ddf4ff] text-[#0969da] border-[#0969da]/20",
+                buttonHover: "hover:bg-[#0969da] hover:border-[#0969da]",
+                dataLimit: "100GB High-Speed Data",
+                server: "Linode (Akamai Cloud) - Singapore IP",
+                popular: false,
+                badgeText: "Starter"
+            },
+            {
+                id: "linode-200gb",
+                quotaTitle: "200GB",
+                name: "Linode SG IP V2Ray - 200GB",
+                price: "LKR 300/-",
+                period: "/ 30 Days",
+                headerGradient: "from-[#1f883d] to-[#2da44e]",
+                accentBorder: "border-[#1f883d]",
+                badgeColor: "bg-[#dafbe1] text-[#1a7f37] border-[#1f883d]/25",
+                buttonHover: "hover:bg-[#1f883d] hover:border-[#1f883d]",
+                dataLimit: "200GB High-Speed Data",
+                server: "Linode (Akamai Cloud) - Singapore IP",
+                popular: true,
+                badgeText: "Most Popular"
+            },
+            {
+                id: "linode-unlimited",
+                quotaTitle: "Unlimited",
+                name: "Linode SG IP V2Ray - Unlimited",
+                price: "LKR 650/-",
+                period: "/ 30 Days",
+                headerGradient: "from-[#1f2328] to-[#32383f]",
+                accentBorder: "border-[#d0d7de]",
+                badgeColor: "bg-[#fbefff] text-[#8250df] border-[#8250df]/20",
+                buttonHover: "hover:bg-[#1f2328] hover:border-[#1f2328]",
+                dataLimit: "Unlimited Data Quota",
+                server: "Linode (Akamai Cloud) - Singapore IP",
+                popular: false,
+                badgeText: "Heavy Users"
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE & INITIALIZATION
+        // =========================================================================
+        let activeFilter = "ALL";
+        let selectedPackage = null;
+        let currentOrderId = "";
+
+        // Render the 3 Linode SG IP V2Ray package cards
+        function renderPackages(filter = "ALL") {
+            const grid = document.getElementById("packages-grid");
+            grid.innerHTML = "";
+
+            const networkLabel = filter === "ALL" ? "All SL Networks" : `${filter} Optimized`;
+
+            PACKAGES_DATA.forEach(pkg => {
+                const topBadge = pkg.popular 
+                    ? `<span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#1f883d] text-white shadow-xs">★ ${pkg.badgeText}</span>` 
+                    : `<span class="px-3 py-1 rounded-full text-[11px] font-semibold border ${pkg.badgeColor}">${pkg.badgeText}</span>`;
+
+                const cardHTML = `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between relative border ${pkg.accentBorder} ${pkg.popular ? 'lg:-translate-y-2 shadow-md' : ''}">
+                        <div>
+                            <!-- Promotional Banner Header -->
+                            <div class="bg-gradient-to-r ${pkg.headerGradient} p-5 text-center relative">
+                                <div class="text-xs font-bold uppercase tracking-widest text-white/90 mb-1">Linode SG IP V2Ray</div>
+                                <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">${pkg.quotaTitle}</div>
+                                <div class="mt-2 inline-block px-4 py-1 rounded-xl bg-white shadow-xs border border-[#d0d7de]">
+                                    <span class="text-xl sm:text-2xl font-extrabold text-[#1f2328] font-mono">${pkg.price}</span>
+                                    <span class="text-xs text-[#59636e] ml-1">${pkg.period}</span>
+                                </div>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="p-6">
+                                <!-- Top Row: Active ISP Tag & Plan Tier -->
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#f6f8fa] text-[#1f2328] border border-[#d0d7de]">
+                                        <i class="fa-solid fa-wifi mr-1 text-[10px] text-[#1f883d]"></i> ${networkLabel}
+                                    </span>
+                                    ${topBadge}
+                                </div>
+
+                                <h3 class="text-lg font-bold text-[#1f2328] mb-1">${pkg.name}</h3>
+                                <p class="text-xs text-[#59636e] mb-5 pb-4 border-b border-[#d0d7de]">${pkg.server}</p>
+
+                                <!-- Key Highlights from Promo -->
+                                <ul class="space-y-3 text-sm text-[#59636e] mb-6">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-database text-[#1f883d] w-4 text-center"></i>
+                                        <span>Quota: <strong class="text-[#1f2328]">${pkg.dataLimit}</strong></span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-bolt text-[#0969da] w-4 text-center"></i>
+                                        <span><strong class="text-[#1f2328]">High Speed</strong> Akamai Cloud Port</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-shield-halved text-[#1f883d] w-4 text-center"></i>
+                                        <span><strong class="text-[#1f2328]">Secure Connection</strong> (Encrypted)</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-globe text-[#8250df] w-4 text-center"></i>
+                                        <span>Dedicated <strong class="text-[#1f2328]">Singapore IP</strong></span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-mobile-screen-button text-[#1f2328] w-4 text-center"></i>
+                                        <span>Supports <strong class="text-[#1f2328]">NetMod</strong> &amp; <strong class="text-[#1f2328]">PXN Tunnel</strong></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Buy via WhatsApp CTA -->
+                        <div class="px-6 pb-6 space-y-2.5">
+                            <button onclick="openOrderModal('${pkg.id}')" class="w-full py-3.5 px-4 rounded-xl bg-[#f6f8fa] ${pkg.buttonHover} text-[#1f2328] hover:text-white font-bold text-sm border border-[#d0d7de] transition-all flex items-center justify-center gap-2 group shadow-xs">
+                                <i class="fa-brands fa-whatsapp text-[#1f883d] group-hover:text-white text-lg transition-colors"></i>
+                                <span>Get Your V2Ray Now</span>
+                            </button>
+                            ${filter !== "ALL" ? `
+                            <button onclick="quickDirectOrder('${pkg.id}')" class="w-full py-2 px-3 rounded-lg bg-[#dafbe1] hover:bg-[#1f883d] text-[#1a7f37] hover:text-white text-xs font-semibold border border-[#1f883d]/25 transition-all flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                                <span>1-Click Order (${filter})</span>
+                            </button>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML("beforeend", cardHTML);
+            });
+        }
+
+        // =========================================================================
+        // 3. ISP FILTER BUTTON LOGIC
+        // =========================================================================
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.classList.remove("bg-[#1f2328]", "text-white", "shadow-xs");
+                    b.classList.add("bg-white", "text-[#1f2328]", "border", "border-[#d0d7de]");
+                });
+                btn.classList.remove("bg-white", "text-[#1f2328]", "border", "border-[#d0d7de]");
+                btn.classList.add("bg-[#1f2328]", "text-white", "shadow-xs");
+
+                activeFilter = btn.getAttribute("data-isp");
+                renderPackages(activeFilter);
+            });
+        });
+
+        // =========================================================================
+        // 4. WHATSAPP ORDER MODAL & DIRECT ORDER LOGIC
+        // =========================================================================
+        function openOrderModal(pkgId) {
+            selectedPackage = PACKAGES_DATA.find(p => p.id === pkgId);
+            if (!selectedPackage) return;
+
+            currentOrderId = "#ZYR-" + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById("modal-order-id").textContent = currentOrderId;
+            document.getElementById("modal-pkg-name").textContent = selectedPackage.name;
+            document.getElementById("modal-pkg-price").textContent = `${selectedPackage.price} (${selectedPackage.period.replace('/ ', '')})`;
+            document.getElementById("customer-name").value = "";
+
+            const ispSelect = document.getElementById("modal-isp-select");
+            if (activeFilter !== "ALL") {
+                ispSelect.value = activeFilter;
+            }
+
+            updateMessagePreview();
+
+            const modal = document.getElementById("order-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById("order-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function generateWhatsAppText(ispOverride = null) {
+            const customerNote = document.getElementById("customer-name").value.trim();
+            const selectedIsp = ispOverride || document.getElementById("modal-isp-select").value;
+            
+            let msg = `Hello *Zyrus Store*! I would like to order a Linode SG IP V2Ray config:\n\n`;
+            msg += `*Order ID:* ${currentOrderId}\n`;
+            msg += `*Package:* ${selectedPackage.name}\n`;
+            msg += `*Data Quota:* ${selectedPackage.quotaTitle}\n`;
+            msg += `*Server:* Linode (Akamai Cloud) Singapore\n`;
+            msg += `*Network / ISP:* ${selectedIsp}\n`;
+            msg += `*Price:* ${selectedPackage.price} (30 Days)\n`;
+            if (customerNote) {
+                msg += `*Customer / App:* ${customerNote}\n`;
+            }
+            msg += `\nPlease send payment details to activate my config. Thank you!`;
+            return msg;
+        }
+
+        function updateMessagePreview() {
+            const previewEl = document.getElementById("whatsapp-preview");
+            if (previewEl && selectedPackage) {
+                previewEl.textContent = generateWhatsAppText();
+            }
+        }
+
+        function sendWhatsAppOrder() {
+            if (!selectedPackage) return;
+            const message = generateWhatsAppText();
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+            closeOrderModal();
+        }
+
+        function quickDirectOrder(pkgId) {
+            selectedPackage = PACKAGES_DATA.find(p => p.id === pkgId);
+            if (!selectedPackage) return;
+
+            currentOrderId = "#ZYR-" + Math.floor(1000 + Math.random() * 9000);
+            const network = activeFilter !== "ALL" ? activeFilter : "Dialog";
+            const message = generateWhatsAppText(network);
+            const encodedMsg = encodeURIComponent(message);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // =========================================================================
+        // 5. SETUP GUIDE TABS & FAQ ACCORDION
+        // =========================================================================
+        function switchGuideTab(platform) {
+            document.querySelectorAll(".guide-panel").forEach(panel => {
+                panel.classList.add("hidden");
+                panel.classList.remove("grid");
+            });
+
+            document.querySelectorAll(".guide-tab").forEach(tab => {
+                tab.classList.remove("bg-[#1f883d]", "text-white", "border-[#1f883d]");
+                tab.classList.add("bg-[#f6f8fa]", "text-[#1f2328]", "border-[#d0d7de]");
+            });
+
+            const activePanel = document.getElementById(`panel-${platform}`);
+            if (activePanel) {
+                activePanel.classList.remove("hidden");
+                activePanel.classList.add("grid");
+            }
+
+            const activeTab = document.getElementById(`tab-${platform}`);
+            if (activeTab) {
+                activeTab.classList.remove("bg-[#f6f8fa]", "text-[#1f2328]", "border-[#d0d7de]");
+                activeTab.classList.add("bg-[#1f883d]", "text-white", "border-[#1f883d]");
+            }
+        }
+
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector("i");
+            answer.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        }
+
+        // =========================================================================
+        // 5.5 CUSTOMER REVIEWS DATA & ADD REVIEW LOGIC
+        // =========================================================================
+        const DEFAULT_REVIEWS = [
+            {
+                name: "Sahan Jayasuriya",
+                isp: "Dialog • 200GB",
+                rating: 5,
+                comment: "Linode Singapore IP speed eka patta! NetMod eken connect kalama 1080p YouTube buffering nathuwa wada. Zyrus Store service eka super.",
+                date: "2 days ago"
+            },
+            {
+                name: "Nimesha Fernando",
+                isp: "SLT Fibre • Unlimited",
+                rating: 5,
+                comment: "WhatsApp order eka dala winadi 3n config eka hambuna. Ping eka godak adui, stable connection ekak thiyenawa.",
+                date: "5 days ago"
+            },
+            {
+                name: "Tharindu Bandara",
+                isp: "Hutch • 200GB",
+                rating: 5,
+                comment: "iPhone eke PXN Tunnel ekata damma. Dawasama kisima drop ekak nathuwa wada karanawa. Recommended!",
+                date: "1 week ago"
+            }
+        ];
+
+        let selectedReviewRating = 5;
+
+        function getSavedReviews() {
+            try {
+                const stored = localStorage.getItem("zyrus_v2ray_reviews");
+                if (stored) {
+                    const parsed = JSON.parse(stored);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch (e) {
+                // Fallback if localStorage is blocked
+            }
+            return [...DEFAULT_REVIEWS];
+        }
+
+        function saveReviews(reviewsList) {
+            try {
+                localStorage.setItem("zyrus_v2ray_reviews", JSON.stringify(reviewsList));
+            } catch (e) {
+                // Ignore storage quota/sandbox errors
+            }
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function renderReviews() {
+            const grid = document.getElementById("reviews-grid");
+            if (!grid) return;
+
+            const reviews = getSavedReviews();
+            grid.innerHTML = "";
+
+            reviews.forEach(rev => {
+                const initials = rev.name.trim().split(" ").map(n => n[0]).join("").substring(0, 2).toUpperCase() || "ZS";
+                let starsHTML = "";
+                for (let i = 1; i <= 5; i++) {
+                    starsHTML += i <= rev.rating 
+                        ? `<i class="fa-solid fa-star text-[#1f883d] text-xs"></i>` 
+                        : `<i class="fa-regular fa-star text-[#d0d7de] text-xs"></i>`;
+                }
+
+                const card = `
+                    <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-[#d0d7de]">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-[#dafbe1] border border-[#1f883d]/25 text-[#1a7f37] font-bold text-sm flex items-center justify-center">
+                                        ${escapeHTML(initials)}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#1f2328] text-sm">${escapeHTML(rev.name)}</h4>
+                                        <span class="text-[11px] font-mono text-[#0969da] font-semibold">${escapeHTML(rev.isp)}</span>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] text-[#59636e]">${escapeHTML(rev.date || "Just now")}</span>
+                            </div>
+                            <div class="flex items-center gap-1 mb-3">${starsHTML}</div>
+                            <p class="text-sm text-[#59636e] leading-relaxed">"${escapeHTML(rev.comment)}"</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-[#d0d7de] flex items-center gap-1.5 text-[11px] text-[#1a7f37] font-medium">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Verified Zyrus Store Customer</span>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML("beforeend", card);
+            });
+        }
+
+        function setReviewRating(rating) {
+            selectedReviewRating = rating;
+            document.getElementById("rating-label").textContent = `(${rating} / 5 Stars)`;
+            document.querySelectorAll(".star-btn").forEach(btn => {
+                const starVal = parseInt(btn.getAttribute("data-star"), 10);
+                if (starVal <= rating) {
+                    btn.classList.remove("text-[#d0d7de]");
+                    btn.classList.add("text-[#1f883d]");
+                } else {
+                    btn.classList.remove("text-[#1f883d]");
+                    btn.classList.add("text-[#d0d7de]");
+                }
+            });
+        }
+
+        function submitCustomerReview(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("rev-name");
+            const ispSelect = document.getElementById("rev-isp");
+            const commentInput = document.getElementById("rev-comment");
+
+            const name = nameInput.value.trim();
+            const isp = ispSelect.value;
+            const comment = commentInput.value.trim();
+
+            if (!name || !comment) return;
+
+            const currentReviews = getSavedReviews();
+            currentReviews.unshift({
+                name,
+                isp,
+                rating: selectedReviewRating,
+                comment,
+                date: "Just now"
+            });
+
+            saveReviews(currentReviews);
+            renderReviews();
+
+            // Reset form & show confirmation banner
+            nameInput.value = "";
+            commentInput.value = "";
+            setReviewRating(5);
+
+            const feedback = document.getElementById("review-feedback-msg");
+            feedback.classList.remove("hidden");
+            setTimeout(() => {
+                feedback.classList.add("hidden");
+            }, 4000);
+        }
+
+        // =========================================================================
+        // 6. PAGE NAVIGATION (HOME PAGE & V2RAY SUB-PAGE)
+        // =========================================================================
+        function navigateTo(page, sectionId = null) {
+            const homePage = document.getElementById("page-home");
+            const v2rayPage = document.getElementById("page-v2ray");
+            const navHome = document.getElementById("nav-btn-home");
+            const navV2ray = document.getElementById("nav-btn-v2ray");
+
+            if (page === "v2ray") {
+                homePage.classList.add("hidden");
+                v2rayPage.classList.remove("hidden");
+
+                navHome.classList.remove("text-[#1f883d]", "bg-[#1f883d]/10", "font-semibold");
+                navHome.classList.add("text-[#1f2328]");
+
+                navV2ray.classList.remove("text-[#1f2328]");
+                navV2ray.classList.add("text-[#1f883d]", "bg-[#1f883d]/10", "font-semibold");
+            } else {
+                v2rayPage.classList.add("hidden");
+                homePage.classList.remove("hidden");
+
+                navV2ray.classList.remove("text-[#1f883d]", "bg-[#1f883d]/10", "font-semibold");
+                navV2ray.classList.add("text-[#1f2328]");
+
+                navHome.classList.remove("text-[#1f2328]");
+                navHome.classList.add("text-[#1f883d]", "bg-[#1f883d]/10", "font-semibold");
+            }
+
+            if (sectionId) {
+                setTimeout(() => {
+                    const target = document.getElementById(sectionId);
+                    if (target) {
+                        target.scrollIntoView({ behavior: "smooth" });
+                    }
+                }, 50);
+            } else {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        }
+
+        window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeOrderModal();
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderPackages("ALL");
+            renderReviews();
+        });
+    </script>
+</body>
+</html>
